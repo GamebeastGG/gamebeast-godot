@@ -1,0 +1,15 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Gamebeast Godot SDK",
+  "description": "Gamebeast for apps, websites, and games built with Godot 4.3 and later: analytics markers, remote configurations evaluated per user, A/B test experiments, and cohorts, through the Gamebeast autoload. Pure GDScript, so it runs on desktop, mobile, and Web exports, and is callable from C#.",
+  "folders": [],
+  "excludeFolders": ["addons/gamebeast/internal", "demo", "tests"],
+  "excludeFiles": ["STORE_LISTING.md", "CHANGELOG.md", "LICENSE"],
+  "rules": [
+    "Install by copying addons/gamebeast/ into the project's addons/ folder and enabling Gamebeast in Project Settings > Plugins.",
+    "Call Gamebeast.setup(options) from the main scene's _ready, or set the API key in Project Settings > Gamebeast with Auto Initialize on.",
+    "Send analytics events with Gamebeast.markers.send_marker(name, properties).",
+    "Configuration paths start with the configuration alias, for example \"GameSettings.PlayerSpeed\". Read values after configs_ready or with Gamebeast.configs.observe.",
+    "From C#, reach the SDK through the /root/Gamebeast autoload node."
+  ]
+}

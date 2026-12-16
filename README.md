@@ -1,6 +1,10 @@
 # [Gamebeast](https://gamebeast.gg/) Godot SDK
 
-_Documentation: https://docs.gamebeast.gg/_
+Add analytics, experiments, and remote config to your Godot game in one step.
+
+Copy `addons/gamebeast/` into your project's `addons/` folder, then enable **Gamebeast** in _Project → Project Settings → Plugins_.
+
+Docs: https://docs.gamebeast.gg/sdk/godot. AI agents can set it up for you through the [Gamebeast MCP server](https://docs.gamebeast.gg/docs/mcp).
 
 Client SDK for Godot 4.3+. It ships **Engagement Markers**, **Remote Configurations**, **Experiments**, **Cohorts** and an editor dock for **Heatmaps**, the same feature set as the Unity SDK.
 

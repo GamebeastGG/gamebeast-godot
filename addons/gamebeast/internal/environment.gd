@@ -1,13 +1,10 @@
 ## Environment resolution. One setting: left blank (the default), the SDK resolves development in
-## the editor and debug exports and production in release exports; "production" or "development"
-## pins it.
+## the editor and debug exports and production in release exports; "production", "development" or
+## a custom environment's key from the dashboard (e.g. "staging") pins it.
 ## Aliases are normalized the way the backend does it (the JS SDK's `normalizeEnvironment`):
 ## "Production" and "production" are the same environment, and "studio" means development.
-##
-## TODO(post-release): custom environments. Custom environments are coming soon. Until then any
-## other alias is unsupported: setup warns and resolves as if it were blank. When they ship, pass
-## the alias through to v2 routes; the v1 routes (markers, cohorts) pick the environment from the
-## `isstudio` boolean and can only address production and development.
+## Every route takes the alias in the `environment` header; on the v1 routes (markers, cohorts) it
+## wins over `isstudio` (sdk-contract 1.4.0), which is still sent for older backends.
 
 const Constants := preload("constants.gd")
 
@@ -47,13 +44,14 @@ static func is_dev_runtime() -> bool:
 	return OS.has_feature("editor") or OS.is_debug_build()
 
 
-## The v1 `isstudio` header for an alias: development is `true`, production `false`. This is the
-## JS SDK's `toLegacyEnvironment`; the Unity SDK sends `false` for development, which lands
-## development markers in production.
+## The v1 `isstudio` header for an alias, read only by a backend older than sdk-contract 1.4.0:
+## production is `false`, anything else `true`. The Unity SDK 0.1.0 sent `false` for development,
+## which landed its development markers in production.
 static func is_studio(alias: String) -> bool:
 	return alias != Constants.PRODUCTION
 
 
-## Whether the SDK supports this alias: production or development until custom environments ship.
+## Whether the alias can name an environment: anything that normalizes to a non-empty key. The
+## backend refuses a key the project lacks or the API key isn't granted.
 static func is_supported(alias: String) -> bool:
-	return alias == Constants.PRODUCTION or alias == Constants.DEVELOPMENT
+	return alias != ""

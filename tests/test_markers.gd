@@ -38,6 +38,7 @@ func test_marker_shape_and_headers() -> void:
 	assert_eq(marker["properties"]["pos"], [1, 2, 3], "vector payload")
 	assert_true(marker["timestamp"] > 1_700_000_000_000, "epoch ms timestamp")
 	assert_eq(sent[0].headers["isstudio"], "true", "development isstudio")
+	assert_eq(sent[0].headers.get("environment"), "development", "environment on v1")
 	assert_eq(sent[0].headers["serverid"], context.session_id, "serverid")
 
 

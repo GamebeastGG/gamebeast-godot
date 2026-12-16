@@ -254,13 +254,12 @@ func _setup_internal(options: GamebeastOptions, transport: Variant, storage: Sto
 	Log.warnings_enabled = options.warnings_enabled
 	var alias := GbEnvironment.resolve_alias(options.environment, GbEnvironment.is_dev_runtime())
 	if not GbEnvironment.is_supported(alias):
-		# TODO(post-release): custom environments. Pass the alias through once they ship.
 		var fallback := GbEnvironment.runtime_default(GbEnvironment.is_dev_runtime())
 		Log.warn(
 			(
 				(
-					"Environment '%s' isn't supported: custom environments are coming soon. Set "
-					+ "production or development, or leave it blank to resolve it. Using %s."
+					"Environment '%s' isn't an environment key. Set production, development or a "
+					+ "custom environment's key, or leave it blank to resolve it. Using %s."
 				)
 				% [options.environment, fallback]
 			)

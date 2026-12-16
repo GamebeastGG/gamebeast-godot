@@ -183,7 +183,8 @@ func v2_headers() -> Dictionary:
 
 func v1_headers() -> Dictionary:
 	var headers := common_headers()
-	# TODO(post-release): custom environments. v1 can only address production and development.
+	# The environment wins on v1 (sdk-contract 1.4.0); isstudio is for a backend older than that.
+	headers["environment"] = _environment_alias
 	headers["isstudio"] = "true" if GbEnvironment.is_studio(_environment_alias) else "false"
 	headers["serverid"] = session_id.left(Constants.MARKER_SERVER_ID_MAX_LENGTH)
 	headers["universeid"] = "0"

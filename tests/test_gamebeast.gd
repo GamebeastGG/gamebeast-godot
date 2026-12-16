@@ -31,9 +31,14 @@ func _setup(options: Variant) -> void:
 	sdk._setup_internal(sdk._to_options(options), transport, fresh_storage())
 
 
-func test_custom_environment_resolves_as_unset() -> void:
-	# TODO(post-release): custom environments. Expect "staging" once they ship.
-	_setup({"api_key": "key", "environment": "staging"})
+func test_custom_environment_is_used() -> void:
+	_setup({"api_key": "key", "environment": "QA Staging"})
+	assert_true(sdk.is_initialized(), "initializes")
+	assert_eq(sdk.get_environment(), "qa-staging", "the custom key, normalized")
+
+
+func test_environment_with_nothing_left_resolves_as_unset() -> void:
+	_setup({"api_key": "key", "environment": "!!"})
 	assert_true(sdk.is_initialized(), "still initializes")
 	var resolved := GbEnvironment.runtime_default(GbEnvironment.is_dev_runtime())
 	assert_eq(sdk.get_environment(), resolved, "resolved as if unset")

@@ -39,7 +39,8 @@ func test_isstudio_mapping_matches_js_sdk() -> void:
 	assert_false(GbEnvironment.is_studio("production"), "production -> isstudio false")
 	assert_true(GbEnvironment.is_supported("production"), "production supported")
 	assert_true(GbEnvironment.is_supported("development"), "development supported")
-	assert_false(GbEnvironment.is_supported("staging"), "custom environments not yet")
+	assert_true(GbEnvironment.is_supported("staging"), "custom environments")
+	assert_true(GbEnvironment.is_studio("staging"), "custom -> isstudio true, for old backends")
 	assert_false(GbEnvironment.is_supported(""), "invalid alias")
 
 
@@ -53,7 +54,7 @@ func test_api_client_headers() -> void:
 	assert_eq(v1["isstudio"], "false", "production isstudio")
 	assert_eq(v1["serverid"], "godot-abc", "serverid is session")
 	assert_eq(v1["universeid"], "0", "universeid")
-	assert_false(v1.has("environment"), "no environment header on v1")
+	assert_eq(v1.get("environment"), "production", "environment header on v1 too")
 	var v2 := api.v2_headers()
 	assert_eq(v2["environment"], "production", "environment header")
 	assert_false(v2.has("isstudio"), "no isstudio on v2")

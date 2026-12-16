@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Custom environments: `environment` takes a custom environment's key from the dashboard (e.g. `staging`), and markers and cohorts reach it too. Every request sends the `environment` header, which the v1 routes read since `@gamebeast/sdk-contract` 1.4.0; `isstudio` is still sent for older backends. Before, other values warned and resolved as if blank.
+
 ## 0.1.0
 
 First release.

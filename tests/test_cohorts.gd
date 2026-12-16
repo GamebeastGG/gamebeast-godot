@@ -30,6 +30,7 @@ func test_request_shape_and_result() -> void:
 	assert_true(request.url.ends_with("/sdk/v1/cohorts/membership"), "url")
 	assert_eq(request.json, {"cohortName": "whales", "userIds": ["player-1"]}, "body")
 	assert_eq(request.headers["isstudio"], "false", "production isstudio")
+	assert_eq(request.headers.get("environment"), "production", "environment on v1")
 
 
 func test_cached_for_sixty_seconds() -> void:

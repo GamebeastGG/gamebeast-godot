@@ -14,11 +14,9 @@ var api_key: String = ""
 ## first launch and persists it under user://, so the same player is reported across sessions.
 var distinct_id: String = ""
 
-## The Gamebeast environment to report to: "production" or "development". Leave it blank (the
-## default) and the SDK resolves it: development in the editor and debug exports, production in
-## release exports.
-## TODO(post-release): custom environments. Coming soon. Until then any other value logs a warning
-## and is resolved as if blank.
+## The Gamebeast environment to report to: "production", "development", or a custom environment's
+## key from the dashboard (e.g. "staging"). Leave it blank (the default) and the SDK resolves it:
+## development in the editor and debug exports, production in release exports.
 var environment: String = ""
 
 ## Configurations to preload at startup, by alias. Preloaded configurations gate
